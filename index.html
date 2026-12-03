@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Html/Css Flash Cards</title>
+    <meta name="author" content="Adante Wright" />
+    <meta
+      name="keywords"
+      content="html, css, study aid, learning materials, flashcards"
+    />
+    <meta
+      name="description"
+      content="On this website youll be able to use flashcards to test your knowledge of html and css elements"
+    />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="stylesheet" href="assets/vendor/normalize.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="page">
+    <header class="header">
+      <h1 class="header__title">
+        <a href="#home" class="header__link">Flash Cards</a>
+      </h1>
+      <nav class="nav">
+        <ul class="nav__links">
+          <li><a href="#home" class="nav__link">My Decks</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="page__main-content">
+      <section class="decks" id="home">
+        <h2 class="decks__title">My Decks</h2>
+        <div class="wrapping-row">
+          <ul class="decks__list wrapping-row__display-contents"></ul>
+          <template id="deck-template">
+            <li class="deck deck_color_green">
+              <h3 class="deck__title"></h3>
+              <a class="deck__link" href="#"></a>
+              <div class="deck__row">
+                <p class="deck__count"></p>
+                <button
+                  type="button"
+                  class="deck__delete-btn"
+                  aria-label="Delete this deck"
+                ></button>
+              </div>
+            </li>
+          </template>
+          <button type="button" class="decks__new-deck-btn">+ New Deck</button>
+        </div>
+      </section>
+      <section id="not-found" class="not-found">
+        <h4 class="not-found__status-code">404</h4>
+        <p class="not-found__text">Sorry, nothing found!</p>
+      </section>
+      <section id="about" class="about">
+        <h5 class="about__deck">background info</h5>
+        <p class="about__text">project info</p>
+      </section>
+      <section class="carousel" id="carousel">
+        <h2 class="carousel__title">HTML Tags Deck 1/10</h2>
+        <div class="carousel-row">
+          <button
+            type="button"
+            class="carousel__btn carousel__btn_type_left carousel__btn_disabled"
+            aria-label="Go to the previous card in the deck."
+          ></button>
+          <ul class="carousel__card">
+            <li class="carousel__card-text">&lt;body&gt;&lt;/body&gt;</li>
+          </ul>
+          <button
+            type="button"
+            class="carousel__btn carousel__btn_type_right"
+            aria-label="Go to the next card in the deck."
+          ></button>
+        </div>
+        <button
+          type="button"
+          class="carousel__btn carousel__btn_type_flip"
+          aria-label="Flip card."
+        ></button>
+      </section>
+    </main>
+    <footer class="footer">
+      <p class="footer__text">&copy;2026 Adante Wright</p>
+    </footer>
+    <script src="assets/js/index.js" type="module"></script>
+  </body>
+</html>
