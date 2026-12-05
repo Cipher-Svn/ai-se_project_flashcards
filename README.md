@@ -17,3 +17,7 @@ each of which can be viewed in a carousel.
 -Semantic HTML
 -CSS
 -Javascript
+
+## Deployed Site
+
+[Check out my portfolio]https://github.com/Cipher-Svn/ai-se_project_flashcards on GitHub Pages.
