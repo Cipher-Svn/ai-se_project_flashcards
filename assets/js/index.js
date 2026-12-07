@@ -1,103 +1,117 @@
-import { decks, getDeckByID, getCarouselTitleString } from "./decks.js";
-import { stringToHex, hexToString, removeColorClasses } from "./colors.js";
+import { decks, getDeckByID } from "./decks.js";
+import { addCardColorClass } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
+import { renderDeckView } from "./deck-view.js";
 
-const template = document.querySelector("#deck-template");
-const list = document.querySelector("ul.gallery__list");
+const deckTemplate = document.querySelector("#deck-template");
+const homeSection = document.querySelector("#home");
+const homeList = homeSection.querySelector(".gallery__list");
+const deckViewSection = document.querySelector("#deck-view");
+const practiceButton = deckViewSection.querySelector(".gallery__practice-btn");
+const aboutSection = document.querySelector("#about");
+const notFoundSection = document.querySelector("#not-found");
+const carouselSection = document.querySelector("#carousel");
+const mainEl = document.querySelector(".page__main-content");
+const viewSections = [
+  homeSection,
+  deckViewSection,
+  aboutSection,
+  notFoundSection,
+  carouselSection,
+];
+const locationClasses = [
+  "page__main-content_location_home",
+  "page__main-content_location_deck",
+  "page__main-content_location_about",
+  "page__main-content_location_not-found",
+  "page__main-content_location_carousel",
+];
 
-function createDeckEl(item) {
-  const cloneEl = template.content.querySelector(".card").cloneNode(true);
-  cloneEl.querySelector(".card__title").textContent = item.name;
-  cloneEl.querySelector(".card__link").href = `#carousel/${item.id}`;
-  let colorName = hexToString(item.color);
-  let cardClr = `card_color_${colorName}`;
+let currentDeck = null;
+
+function createDeckEl(deck) {
+  const cloneEl = deckTemplate.content.querySelector(".card").cloneNode(true);
+  cloneEl.dataset.deckId = deck.id;
+  cloneEl.querySelector(".card__title").textContent = deck.name;
+  cloneEl.querySelector(".card__link").href = `#deck-view/${deck.id}`;
   cloneEl.querySelector(".card__count").textContent =
-    `${item.cards.length} cards`;
-  cloneEl.classList.add(cardClr);
-  const deleteBtnEl = cloneEl.querySelector(".card__delete-btn");
-  deleteBtnEl.addEventListener("click", () => {
+    `${deck.cards.length} cards`;
+  addCardColorClass(cloneEl, deck.color);
+  cloneEl.querySelector(".card__delete-btn").addEventListener("click", () => {
     cloneEl.remove();
   });
   return cloneEl;
 }
 
-function renderDeckEl(item) {
-  const deckEl = createDeckEl(item);
-  list.prepend(deckEl);
+function renderDeckEl(deck) {
+  homeList.prepend(createDeckEl(deck));
 }
 
-const homeSection = document.querySelector("#home");
-const aboutSection = document.querySelector("#about");
-const notFoundSection = document.querySelector("#not-found");
-const carouselSection = document.querySelector("#carousel");
-const mainEl = document.querySelector(".page__main-content");
+function showSection(section, location) {
+  if (section !== deckViewSection) {
+    currentDeck = null;
+  }
+  viewSections.forEach((viewSection) => {
+    viewSection.style.display = "none";
+  });
+  section.style.display = section === carouselSection ? "flex" : "block";
+  mainEl.classList.remove(...locationClasses);
+  mainEl.classList.add(`page__main-content_location_${location}`);
+}
 
 function renderHomeView() {
-  homeSection.style.display = "block";
-  aboutSection.style.display = "none";
-  notFoundSection.style.display = "none";
-  carouselSection.style.display = "none";
-  mainEl.classList.remove(
-    "page__main-content_location_about",
-    "page__main-content_location_carousel",
-    "page__main-content_location_not-found",
-  );
-  mainEl.classList.add("page__main-content_location_home");
+  showSection(homeSection, "home");
+}
+
+function showDeckView(deck) {
+  currentDeck = deck;
+  renderDeckView(deck);
+  showSection(deckViewSection, "deck");
 }
 
 function renderAboutView() {
-  homeSection.style.display = "none";
-  aboutSection.style.display = "block";
-  notFoundSection.style.display = "none";
-  carouselSection.style.display = "none";
-  mainEl.classList.remove(
-    "page__main-content_location_home",
-    "page__main-content_location_carousel",
-    "page__main-content_location_not-found",
-  );
-  mainEl.classList.add("page__main-content_location_about");
+  showSection(aboutSection, "about");
 }
 
 function renderNotFoundView() {
-  homeSection.style.display = "none";
-  aboutSection.style.display = "none";
-  notFoundSection.style.display = "block";
-  carouselSection.style.display = "none";
-  mainEl.classList.remove(
-    "page__main-content_location_home",
-    "page__main-content_location_carousel",
-    "page__main-content_location_about",
-  );
-  mainEl.classList.add("page__main-content_location_not-found");
+  showSection(notFoundSection, "not-found");
 }
 
 function router() {
   const hash = window.location.hash.slice(1) || "home";
+  const [route, deckId] = hash.split("/");
 
-  if (hash === "home") {
+  if (route === "home") {
     renderHomeView();
-  } else if (hash.startsWith("carousel/")) {
-    const deckId = hash.split("/")[1];
+  } else if (route === "about") {
+    renderAboutView();
+  } else if (route === "deck-view" && deckId) {
     const deck = getDeckByID(deckId);
-    if (deck === undefined) {
+    if (deck) {
+      showDeckView(deck);
+    } else {
       renderNotFoundView();
-      return;
     }
-    mainEl.classList.remove(
-      "page__main-content_location_home",
-      "page__main-content_location_not-found",
-      "page__main-content_location_about",
-    );
-    mainEl.classList.add("page__main-content_location_carousel");
-    homeSection.style.display = "none";
-    aboutSection.style.display = "none";
-    notFoundSection.style.display = "none";
-    carouselSection.style.display = "flex";
-    renderCarouselView(deck);
+  } else if (route === "carousel" && deckId) {
+    const deck = getDeckByID(deckId);
+    if (!deck) {
+      renderNotFoundView();
+    } else if (deck.cards.length === 0) {
+      showDeckView(deck);
+    } else {
+      showSection(carouselSection, "carousel");
+      renderCarouselView(deck);
+    }
   } else {
     renderNotFoundView();
   }
 }
+
+practiceButton.addEventListener("click", () => {
+  if (currentDeck && !practiceButton.disabled) {
+    window.location.hash = `carousel/${currentDeck.id}`;
+  }
+});
 
 window.addEventListener("DOMContentLoaded", router);
 window.addEventListener("hashchange", router);

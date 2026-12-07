@@ -37,6 +37,7 @@
   align-items: center;
 }
 
+.card__flip-btn,
 .card__delete-btn {
   background-image: url("../images/delete.svg");
   background-repeat: no-repeat;
@@ -52,6 +53,11 @@
   z-index: 2;
 }
 
+.card__flip-btn {
+  background-image: url("../images/flip.svg");
+}
+
+.card__flip-btn:hover,
 .card__delete-btn:hover {
   opacity: 100%;
 }

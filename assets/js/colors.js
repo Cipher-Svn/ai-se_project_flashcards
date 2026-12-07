@@ -37,6 +37,13 @@ function hexToString(hexValue) {
   return colorString || null;
 }
 
+function addCardColorClass(element, color) {
+  const colorName = hexToString(color);
+  if (colorName) {
+    element.classList.add(`card_color_${colorName}`);
+  }
+}
+
 /**
  * Accepts an HTML element and removes all BEM "_color_" modifiers from its
  * class list.
@@ -51,4 +58,4 @@ function removeColorClasses(element) {
   });
 }
 
-export { stringToHex, hexToString, removeColorClasses };
+export { stringToHex, hexToString, addCardColorClass, removeColorClasses };

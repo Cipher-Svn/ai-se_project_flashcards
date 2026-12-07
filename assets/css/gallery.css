@@ -9,10 +9,36 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 40px;
 }
 
 .gallery__header .gallery__title {
   margin-bottom: 0;
+}
+
+.gallery__practice-btn {
+  padding: 14px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.gallery__practice-btn:disabled {
+  cursor: default;
+  opacity: 50%;
+}
+
+.gallery__practice-btn:not(:disabled):hover {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  background-blend-mode: overlay;
 }
 
 .gallery__list {

@@ -7,9 +7,9 @@ each of which can be viewed in a carousel.
 ## Features
 
 -Coding related information displayed on flashcards organized by decks
--Clickng on a deck allows the cards to be viewed in a carousel
+-Clicking a deck opens its cards in a gallery; Practice opens them in the carousel
 -Decks can be removed by pressing the "trashbin" button
--Flashcards can be flipped and sorted through using the flip buttons and arrow buttons
+-Flashcards can be flipped or deleted in a deck and sorted through in the carousel
 -Changes color based on if its a question or a answer
 
 ## Tachnologies Used
