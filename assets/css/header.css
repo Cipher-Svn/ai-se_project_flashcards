@@ -1,0 +1,22 @@
+.header__link {
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: -0.24px;
+  color: inherit;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  font-family: inherit;
+  justify-content: space-between;
+}
+
+a.header__link {
+  color: black;
+}
+
+.header__title {
+  margin: 0;
+}

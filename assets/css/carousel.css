@@ -1,0 +1,137 @@
+.carousel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0px;
+  padding: 0px;
+}
+
+.carousel__card {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #64d583;
+  width: 440px;
+  height: 300px;
+  border-radius: 20px;
+}
+
+.carousel__card_color_yellow {
+  background-color: #f5d770;
+}
+
+.carousel__card_color_orange {
+  background-color: #ee955e;
+}
+
+.carousel__card_color_purple {
+  background-color: #aa8ef0;
+}
+
+.carousel__card_color_pink {
+  background-color: #ee92d7;
+}
+
+.carousel__card_color_blue {
+  background-color: #91a8f9;
+}
+
+.carousel__card_color_green {
+  background-color: #64d583;
+}
+
+.carousel__card_color_white {
+  background-color: white;
+}
+
+.carousel__card-text {
+  font-weight: 700;
+  font-size: 32px;
+}
+
+.carousel__title {
+  margin-bottom: 32px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #1a1a1a80;
+  margin-top: 0px;
+}
+
+.carousel__btn {
+  background-color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  border: none;
+}
+
+.carousel__btn_type_left {
+  width: 44px;
+  height: 44px;
+  background-image: url("../images/left.svg");
+  cursor: pointer;
+  opacity: 50%;
+}
+
+.carousel__btn_type_right {
+  width: 44px;
+  height: 44px;
+  background-image: url("../images/right.svg");
+  cursor: pointer;
+  opacity: 50%;
+}
+
+.carousel__btn_type_flip {
+  width: 44px;
+  height: 44px;
+  background-image: url("../images/flip.svg");
+  cursor: pointer;
+}
+
+.carousel__btn_type_left::before {
+  width: 44px;
+  height: 44px;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: block;
+  opacity: 50%;
+  content: "";
+}
+
+.carousel__btn_type_right::before {
+  width: 44px;
+  height: 44px;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: block;
+  opacity: 50%;
+  content: "";
+}
+
+.carousel__btn_type_left:hover {
+  opacity: 100%;
+}
+
+.carousel__btn_type_right:hover {
+  opacity: 100%;
+}
+
+.carousel__btn_disabled {
+  opacity: 20%;
+}
+
+.carousel__btn_disabled.carousel__btn_type_left:hover {
+  opacity: 20%;
+  cursor: default;
+}
+
+.carousel__btn_disabled.carousel__btn_type_right:hover {
+  opacity: 20%;
+  cursor: default;
+}
