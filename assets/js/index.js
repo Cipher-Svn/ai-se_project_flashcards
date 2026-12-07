@@ -3,18 +3,18 @@ import { stringToHex, hexToString, removeColorClasses } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 
 const template = document.querySelector("#deck-template");
-const list = document.querySelector("ul.decks__list");
+const list = document.querySelector("ul.gallery__list");
 
 function createDeckEl(item) {
-  const cloneEl = template.content.querySelector(".deck").cloneNode(true);
-  cloneEl.querySelector(".deck__title").textContent = item.name;
-  cloneEl.querySelector(".deck__link").href = `#carousel/${item.id}`;
+  const cloneEl = template.content.querySelector(".card").cloneNode(true);
+  cloneEl.querySelector(".card__title").textContent = item.name;
+  cloneEl.querySelector(".card__link").href = `#carousel/${item.id}`;
   let colorName = hexToString(item.color);
-  let deckClr = `deck_color_${colorName}`;
-  cloneEl.querySelector(".deck__count").textContent =
+  let cardClr = `card_color_${colorName}`;
+  cloneEl.querySelector(".card__count").textContent =
     `${item.cards.length} cards`;
-  cloneEl.classList.add(deckClr);
-  const deleteBtnEl = cloneEl.querySelector(".deck__delete-btn");
+  cloneEl.classList.add(cardClr);
+  const deleteBtnEl = cloneEl.querySelector(".card__delete-btn");
   deleteBtnEl.addEventListener("click", () => {
     cloneEl.remove();
   });
