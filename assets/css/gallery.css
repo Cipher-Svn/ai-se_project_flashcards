@@ -5,6 +5,16 @@
   margin-bottom: 40px;
 }
 
+.gallery__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gallery__header .gallery__title {
+  margin-bottom: 0;
+}
+
 .gallery__list {
   list-style-type: none;
   display: flex;
