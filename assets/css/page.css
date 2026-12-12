@@ -21,3 +21,13 @@
 .page__main-content_location_carousel {
   margin: 106px 0 188px;
 }
+
+@media screen and (max-width: 393px) {
+  .page {
+    padding: 20px;
+  }
+
+  .page__main-content {
+    margin-top: 40px;
+  }
+}
