@@ -38,9 +38,12 @@ function createDeckEl(deck) {
   cloneEl.querySelector(".card__count").textContent =
     `${deck.cards.length} cards`;
   addCardColorClass(cloneEl, deck.color);
-  cloneEl.querySelector(".card__delete-btn").addEventListener("click", () => {
-    cloneEl.remove();
-  });
+  cloneEl
+    .querySelector(".card__delete-btn")
+    .addEventListener("click", (event) => {
+      event.stopPropagation();
+      cloneEl.remove();
+    });
   return cloneEl;
 }
 
