@@ -12,6 +12,7 @@ const aboutSection = document.querySelector("#about");
 const notFoundSection = document.querySelector("#not-found");
 const carouselSection = document.querySelector("#carousel");
 const mainEl = document.querySelector(".page__main-content");
+const pageEl = document.querySelector(".page");
 const viewSections = [
   homeSection,
   deckViewSection,
@@ -51,6 +52,10 @@ function showSection(section, location) {
   if (section !== deckViewSection) {
     currentDeck = null;
   }
+  pageEl.classList.toggle(
+    "page_no-mobile-bar",
+    section === carouselSection || section === notFoundSection,
+  );
   viewSections.forEach((viewSection) => {
     viewSection.style.display = "none";
   });

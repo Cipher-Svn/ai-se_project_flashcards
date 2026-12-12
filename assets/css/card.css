@@ -3,6 +3,10 @@
   width: 325px;
   height: 205px;
   border-radius: 20px;
+  box-shadow:
+    0px 2px 8px 0px #0000001a,
+    -1px 2px 2px 0px #ffffffb2 inset,
+    1px -1px 2px 0px #00000040 inset;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

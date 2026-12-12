@@ -1,0 +1,43 @@
+.carousel__grid {
+  display: grid;
+  grid-template-columns: 44px 440px 44px;
+  grid-template-areas:
+    "previous card next"
+    ". flip .";
+  align-items: center;
+  justify-items: center;
+  gap: 20px;
+}
+
+.carousel__btn_type_left {
+  grid-area: previous;
+}
+
+.carousel__card {
+  grid-area: card;
+  box-sizing: border-box;
+}
+
+.carousel__btn_type_right {
+  grid-area: next;
+}
+
+.carousel__btn_type_flip {
+  grid-area: flip;
+}
+
+@media screen and (max-width: 600px) {
+  .carousel__grid {
+    grid-template-areas:
+      "card card card"
+      "previous flip next";
+    grid-template-columns: repeat(3, 44px);
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .carousel__card {
+    width: 100%;
+    max-width: 440px;
+  }
+}
