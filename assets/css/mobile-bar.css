@@ -15,6 +15,10 @@
     color: #fff;
   }
 
+  .gallery__new-card-btn {
+    box-sizing: border-box;
+  }
+
   .page {
     padding-bottom: 30px;
   }
@@ -53,6 +57,10 @@
     right: 0;
   }
 
+  #home .gallery__new-card-btn {
+    width: calc(100% - 40px);
+  }
+
   .gallery__practice-btn {
     right: 20px;
     width: calc((100% - 60px) / 2);
@@ -61,7 +69,13 @@
   #deck-view .gallery__new-card-btn_location_deck-view {
     left: 20px;
     right: auto;
+    display: flex;
     width: calc((100% - 60px) / 2);
+    height: 44px;
+    gap: 10px;
     position: fixed;
+    padding: 12px 16px 14px;
+    background-color: rgba(204, 204, 204, 0.8);
+    color: rgba(26, 26, 26, 0.5);
   }
 }

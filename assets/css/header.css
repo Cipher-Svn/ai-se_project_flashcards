@@ -31,7 +31,7 @@ a.header__link {
 
   .header {
     max-width: 393px;
-    padding: 20px;
+    padding: 0;
   }
 
   .header__link {

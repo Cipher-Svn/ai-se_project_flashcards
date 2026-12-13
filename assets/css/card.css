@@ -13,6 +13,7 @@
   margin: 0px;
   padding: 0px;
   position: relative;
+  z-index: 0;
 }
 
 .card__title {
