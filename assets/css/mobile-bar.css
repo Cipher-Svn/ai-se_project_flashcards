@@ -1,4 +1,4 @@
-@media screen and (max-width: 393px) {
+@media screen and (max-width: 768px) {
   .gallery__new-card-btn,
   .gallery__practice-btn {
     position: fixed;
