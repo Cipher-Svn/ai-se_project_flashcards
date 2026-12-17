@@ -11,6 +11,8 @@ const practiceButton = deckViewSection.querySelector(".gallery__practice-btn");
 const aboutSection = document.querySelector("#about");
 const notFoundSection = document.querySelector("#not-found");
 const carouselSection = document.querySelector("#carousel");
+const newDeckView = document.querySelector("#new-deck-view");
+const newDeckButton = document.querySelector("#home .gallery__new-card-btn");
 const mainEl = document.querySelector(".page__main-content");
 const pageEl = document.querySelector(".page");
 const viewSections = [
@@ -19,6 +21,7 @@ const viewSections = [
   aboutSection,
   notFoundSection,
   carouselSection,
+  newDeckView,
 ];
 const locationClasses = [
   "page__main-content_location_home",
@@ -26,6 +29,7 @@ const locationClasses = [
   "page__main-content_location_about",
   "page__main-content_location_not-found",
   "page__main-content_location_carousel",
+  "page__main-content_location_new-deck-view",
 ];
 
 let currentDeck = null;
@@ -85,12 +89,18 @@ function renderNotFoundView() {
   showSection(notFoundSection, "not-found");
 }
 
+function renderNewDeckView() {
+  showSection(newDeckView, "new-deck-view");
+}
+
 function router() {
   const hash = window.location.hash.slice(1) || "home";
   const [route, deckId] = hash.split("/");
 
   if (route === "home") {
     renderHomeView();
+  } else if (route === "new-deck-view") {
+    renderNewDeckView();
   } else if (route === "about") {
     renderAboutView();
   } else if (route === "deck-view" && deckId) {
@@ -119,6 +129,10 @@ practiceButton.addEventListener("click", () => {
   if (currentDeck && !practiceButton.disabled) {
     window.location.hash = `carousel/${currentDeck.id}`;
   }
+});
+
+newDeckButton.addEventListener("click", () => {
+  window.location.hash = "new-deck-view";
 });
 
 window.addEventListener("DOMContentLoaded", router);
