@@ -2,6 +2,7 @@ import { decks, getDeckByID } from "./decks.js";
 import { addCardColorClass } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
+import { disableSubmitBtn } from "./new-deck-view.js";
 
 const deckTemplate = document.querySelector("#deck-template");
 const homeSection = document.querySelector("#home");
@@ -101,9 +102,10 @@ function router() {
     renderHomeView();
   } else if (route === "new-deck-view") {
     renderNewDeckView();
+    disableSubmitBtn();
   } else if (route === "about") {
     renderAboutView();
-  } else if (route === "deck-view" && deckId) {
+  } else if ((route === "deck-view" || route === "deck") && deckId) {
     const deck = getDeckByID(deckId);
     if (deck) {
       showDeckView(deck);
